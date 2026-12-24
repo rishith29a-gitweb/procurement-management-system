@@ -1,0 +1,42 @@
+# Dependencies & Build Outputs
+node_modules/
+**/node_modules/
+target/
+**/target/
+.angular/
+**/.angular/
+dist/
+**/dist/
+out/
+
+# Logs & Environment
+*.log
+npm-debug.log*
+.env
+.env.local
+
+# IDE, Agent & OS Files
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+.antigravity/
+**/.antigravity/
+.gemini/
+**/.gemini/
+.agent/
+**/.agent/
+.codex/
+**/.codex/
+.cursor/
+**/.cursor/
+.kiro/
+**/.kiro/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db

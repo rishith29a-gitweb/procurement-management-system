@@ -1,0 +1,315 @@
+{
+  "info": {
+    "_postman_id": "a7b8c9d0-1234-4567-89ab-cdef01234567",
+    "name": "Procurement Management System API",
+    "description": "Complete Postman v2.1 collection for the Procurement Management System Spring Boot REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "List Suppliers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/suppliers"
+          }
+        },
+        {
+          "name": "Get Supplier by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/suppliers/1"
+          }
+        },
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"SUP-1004\",\n  \"companyName\": \"Kaveri Engineering Supplies\",\n  \"contactPerson\": \"Nikhil Sharma\",\n  \"email\": \"nikhil@kaverieng.in\",\n  \"phone\": \"+91-80-23456789\",\n  \"address\": \"Plot 14, Bommasandra Industrial Area\",\n  \"city\": \"Bengaluru\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/suppliers"
+          }
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"SUP-1004\",\n  \"companyName\": \"Kaveri Engineering Supplies Pvt Ltd\",\n  \"contactPerson\": \"Nikhil Sharma\",\n  \"email\": \"nikhil@kaverieng.in\",\n  \"phone\": \"+91-80-23456789\",\n  \"address\": \"Plot 14, Bommasandra Industrial Area\",\n  \"city\": \"Bengaluru\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/suppliers/4"
+          }
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/suppliers/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/1"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"SKU-PMP-004\",\n  \"productName\": \"Centrifugal Process Pump 5HP\",\n  \"description\": \"Heavy-duty cast iron centrifugal water transfer pump\",\n  \"unit\": \"UNIT\",\n  \"standardPrice\": 32500.00,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"SKU-PMP-004\",\n  \"productName\": \"Centrifugal Process Pump 5HP\",\n  \"description\": \"Heavy-duty cast iron centrifugal water transfer pump (Rev B)\",\n  \"unit\": \"UNIT\",\n  \"standardPrice\": 33900.00,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/products/4"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/products/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase Requisitions",
+      "item": [
+        {
+          "name": "List Requisitions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/requisitions"
+          }
+        },
+        {
+          "name": "Get Requisition by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/requisitions/1"
+          }
+        },
+        {
+          "name": "Create Requisition",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestNumber\": \"PR-2026-004\",\n  \"requestDate\": \"2026-12-24\",\n  \"department\": \"Utilities\",\n  \"requestedBy\": \"Arun Verma\",\n  \"requiredDate\": \"2027-01-15\",\n  \"productName\": \"Centrifugal Process Pump 5HP\",\n  \"quantity\": 4,\n  \"estimatedPrice\": 130000.00,\n  \"status\": \"PENDING\",\n  \"remarks\": \"Chilled water circulation backup\"\n}"
+            },
+            "url": "{{baseUrl}}/requisitions"
+          }
+        },
+        {
+          "name": "Update Requisition",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestNumber\": \"PR-2026-004\",\n  \"requestDate\": \"2026-12-24\",\n  \"department\": \"Utilities\",\n  \"requestedBy\": \"Arun Verma\",\n  \"requiredDate\": \"2027-01-15\",\n  \"productName\": \"Centrifugal Process Pump 5HP\",\n  \"quantity\": 4,\n  \"estimatedPrice\": 130000.00,\n  \"status\": \"APPROVED\",\n  \"remarks\": \"Approved for procurement\"\n}"
+            },
+            "url": "{{baseUrl}}/requisitions/4"
+          }
+        },
+        {
+          "name": "Delete Requisition",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/requisitions/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quotations",
+      "item": [
+        {
+          "name": "List Quotations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/quotations"
+          }
+        },
+        {
+          "name": "Get Quotation by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/quotations/1"
+          }
+        },
+        {
+          "name": "Create Quotation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quotationNumber\": \"QTN-2026-104\",\n  \"supplierId\": 1,\n  \"requisitionId\": 2,\n  \"quotationDate\": \"2026-12-24\",\n  \"validityDate\": \"2027-01-24\",\n  \"quotedAmount\": 215000.00,\n  \"deliveryDays\": 10,\n  \"status\": \"SUBMITTED\"\n}"
+            },
+            "url": "{{baseUrl}}/quotations"
+          }
+        },
+        {
+          "name": "Update Quotation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quotationNumber\": \"QTN-2026-104\",\n  \"supplierId\": 1,\n  \"requisitionId\": 2,\n  \"quotationDate\": \"2026-12-24\",\n  \"validityDate\": \"2027-01-24\",\n  \"quotedAmount\": 212000.00,\n  \"deliveryDays\": 9,\n  \"status\": \"ACCEPTED\"\n}"
+            },
+            "url": "{{baseUrl}}/quotations/4"
+          }
+        },
+        {
+          "name": "Delete Quotation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/quotations/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase Orders",
+      "item": [
+        {
+          "name": "List Purchase Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/purchase-orders"
+          }
+        },
+        {
+          "name": "Get Purchase Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/purchase-orders/1"
+          }
+        },
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poNumber\": \"PO-2026-504\",\n  \"supplierId\": 2,\n  \"requisitionId\": 3,\n  \"orderDate\": \"2026-12-24\",\n  \"expectedDeliveryDate\": \"2027-01-10\",\n  \"totalAmount\": 205000.00,\n  \"status\": \"ISSUED\"\n}"
+            },
+            "url": "{{baseUrl}}/purchase-orders"
+          }
+        },
+        {
+          "name": "Update Purchase Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poNumber\": \"PO-2026-504\",\n  \"supplierId\": 2,\n  \"requisitionId\": 3,\n  \"orderDate\": \"2026-12-24\",\n  \"expectedDeliveryDate\": \"2027-01-12\",\n  \"totalAmount\": 205000.00,\n  \"status\": \"DELIVERED\"\n}"
+            },
+            "url": "{{baseUrl}}/purchase-orders/4"
+          }
+        },
+        {
+          "name": "Delete Purchase Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/purchase-orders/4"
+          }
+        }
+      ]
+    }
+  ]
+}
